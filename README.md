@@ -1,4 +1,4 @@
-# Travlr Getaways: module1
+# Travlr Getaways: module2
 
 CS-465 course snapshot.
 

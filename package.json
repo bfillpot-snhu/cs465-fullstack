@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "node ./bin/www",
-    "test": "node --test test/static.test.js"
+    "test": "node --test test/mvc.test.js"
   },
   "dependencies": {
     "cookie-parser": "~1.4.4",
