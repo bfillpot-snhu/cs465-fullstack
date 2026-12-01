@@ -1,0 +1,139 @@
+{
+  "info": {
+    "name": "Travlr Module Five checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "List trips",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/trips"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 200', () => pm.response.to.have.status(200));",
+              "pm.test('returns expected JSON', () => { const payload = pm.response.json(); pm.expect(payload).to.be.an('array').with.lengthOf(3); pm.expect(payload.map(t => t.code)).to.include('GALE01'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get one trip",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/trips/GALE01"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 200', () => pm.response.to.have.status(200));",
+              "pm.test('returns expected JSON', () => { const payload = pm.response.json(); pm.expect(payload.code).to.equal('GALE01'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unknown trip",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/trips/MISSING"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 404', () => pm.response.to.have.status(404));",
+              "pm.test('returns expected JSON', () => { const payload = pm.response.json(); pm.expect(payload.message).to.equal('Trip not found.'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid trip code",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/trips/!"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 400', () => pm.response.to.have.status(400));",
+              "pm.test('returns expected JSON', () => { const payload = pm.response.json(); pm.expect(payload.message).to.equal('Invalid trip code.'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unknown API route",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/unknown"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 404', () => pm.response.to.have.status(404));",
+              "pm.test('returns expected JSON', () => { const payload = pm.response.json(); pm.expect(payload.message).to.equal('API route not found.'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

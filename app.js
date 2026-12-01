@@ -9,6 +9,7 @@ var usersRouter = require('./app_server/routes/users');
 
 var hbs = require('hbs');
 var travelRouter = require('./app_server/routes/travel');
+var apiRouter = require('./app_api/routes');
 var app = express();
 hbs.registerPartials(path.join(__dirname, 'app_server', 'views', 'partials'));
 
@@ -23,6 +24,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use('/', indexRouter);
 app.use('/travel', travelRouter);
+app.use('/api', apiRouter);
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);

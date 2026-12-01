@@ -1,9 +1,23 @@
-var fs = require('fs');
-var path = require('path');
-// Prototype data source for Module Three; replace with a database in Module Four.
-exports.travel = function(req, res, next) {
+const localAddress = (address) => {
+  if (!address || address === '::' || address === '0.0.0.0') return '127.0.0.1';
+  return address.includes(':') ? '[' + address + ']' : address;
+};
+
+exports.travel = async (req, res, next) => {
   try {
-    var trips = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/trips.json'), 'utf8'));
-    res.render('travel', { title: 'Travlr Getaways', trips: trips, layout: false });
-  } catch (error) { next(error); }
+    const local = req.socket.address();
+    const origin = process.env.TRAVLR_API_ORIGIN || 'http://' + localAddress(local.address) + ':' + local.port;
+    const response = await fetch(new URL('/api/trips', origin), {
+      headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(7000)
+    });
+    if (!response.ok) {
+      const error = new Error('Trip information is temporarily unavailable.');
+      error.status = 502;
+      return next(error);
+    }
+    const trips = await response.json();
+    return res.render('travel', { title: 'Travlr Getaways', trips, layout: false });
+  } catch (error) {
+    return next(error);
+  }
 };
