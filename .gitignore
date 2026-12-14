@@ -75,3 +75,7 @@ coverage/
 *.code-workspace
 .DS_Store
 Thumbs.db
+
+# Local credentials
+.env
+.env.local

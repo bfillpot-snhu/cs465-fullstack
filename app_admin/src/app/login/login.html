@@ -1,0 +1,25 @@
+<section class="card mx-auto shadow-sm" style="max-width: 34rem" aria-labelledby="sign-in-title">
+  <div class="card-body p-4">
+    <h1 class="h3" id="sign-in-title">Administrator sign-in</h1>
+    <p class="text-secondary">Sign in to manage the Travlr trip catalog.</p>
+    @if (notice) { <p role="status" class="alert alert-info">{{notice}}</p> }
+    @if (error()) { <p role="alert" class="alert alert-danger">{{error()}}</p> }
+    <form [formGroup]="form" (ngSubmit)="signIn()">
+      <div class="mb-3">
+        <label class="form-label" for="email">Email address</label>
+        <input id="email" formControlName="email" type="email" autocomplete="username" class="form-control" required>
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <div class="text-danger">Enter a valid email address.</div>
+        }
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Password</label>
+        <input id="password" formControlName="password" type="password" autocomplete="current-password" class="form-control" required>
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <div class="text-danger">Enter your password.</div>
+        }
+      </div>
+      <button class="btn btn-primary" type="submit" [disabled]="busy()">{{busy() ? 'Signing in…' : 'Sign in'}}</button>
+    </form>
+  </div>
+</section>

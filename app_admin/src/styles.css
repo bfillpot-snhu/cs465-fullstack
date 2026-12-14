@@ -1,0 +1,6 @@
+body { background-color: #eef6f6; color: #16343a; }
+nav { background-color: #113b40; }
+nav .navbar-brand, nav .navbar-text { color: #fff; }
+nav a.navbar-brand:hover { color: #d9f8ea; }
+.card-img-top { height: 165px; object-fit: cover; }
+.section-intro { max-width: 50ch; }

@@ -1,0 +1,26 @@
+<section aria-labelledby="form-title">
+  <a routerLink="/" class="link-secondary">← Back to trips</a>
+  <h1 id="form-title" class="mt-2">{{code ? 'Edit trip' : 'Add trip'}} @if(code) { <span class="h5 text-secondary">{{code}}</span> }</h1>
+  @if(loading()) { <p role="status">Loading trip…</p> }
+  @if(error()) { <p class="alert alert-danger" role="alert">{{error()}}</p> }
+  @if(ready()) {
+  <form class="card p-4 mt-3 shadow-sm" [formGroup]="form" (ngSubmit)="save()">
+    <div class="row g-3">
+      <div class="col-md-4"><label for="code" class="form-label">Trip code</label><input id="code" class="form-control" formControlName="code" maxlength="16"></div>
+      <div class="col-md-8"><label for="name" class="form-label">Trip name</label><input id="name" class="form-control" formControlName="name" maxlength="100"></div>
+      <div class="col-md-4"><label for="length" class="form-label">Length</label><input id="length" class="form-control" formControlName="length" maxlength="30"></div>
+      <div class="col-md-4"><label for="start" class="form-label">Start date</label><input id="start" class="form-control" formControlName="start" type="date"></div>
+      <div class="col-md-4"><label for="price" class="form-label">Price per person</label><input id="price" class="form-control" formControlName="perPerson"></div>
+      <div class="col-md-8"><label for="resort" class="form-label">Resort</label><input id="resort" class="form-control" formControlName="resort" maxlength="100"></div>
+      <div class="col-md-4"><label for="image" class="form-label">Image filename</label><input id="image" class="form-control" formControlName="image" maxlength="80"></div>
+      <div class="col-12"><label for="description" class="form-label">Description</label><textarea id="description" class="form-control" formControlName="description" rows="2" maxlength="500"></textarea></div>
+      <div class="col-12"><label for="details" class="form-label">Details (optional)</label><textarea id="details" class="form-control" formControlName="details" rows="2" maxlength="1200"></textarea></div>
+    </div>
+    @if(form.touched && form.invalid) {<p class="text-danger mt-3 mb-0">Check the required fields. Use a 3–16 character code, a date, a price such as 849.00, and a local image filename.</p>}
+    <div class="d-flex mt-3 gap-2">
+      <button class="btn btn-primary" type="submit" [disabled]="saving()">{{saving() ? 'Saving…' : (code ? 'Save changes' : 'Add trip')}}</button>
+      <a class="btn btn-outline-secondary" routerLink="/">Cancel</a>
+    </div>
+  </form>
+  }
+</section>
