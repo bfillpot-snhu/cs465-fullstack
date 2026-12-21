@@ -1,0 +1,246 @@
+{
+  "info": {
+    "name": "Travlr Module Six CRUD",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET list",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/trips"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('List contains sample trips', () => pm.expect(pm.response.json().length).to.be.at.least(3));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET single",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/trips/GALE01"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Code matches', () => pm.expect(pm.response.json().code).to.eql('GALE01'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST invalid date",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\": \"PM6TST\", \"name\": \"Postman Module Six Trip\", \"length\": \"4 nights\", \"start\": \"2027-02-30\", \"resort\": \"Reef Resort\", \"perPerson\": \"729.00\", \"image\": \"reef1.jpg\", \"description\": \"Local disposable CRUD verification.\", \"details\": \"\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST trip",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\": \"PM6TST\", \"name\": \"Postman Module Six Trip\", \"length\": \"4 nights\", \"start\": \"2027-02-14\", \"resort\": \"Reef Resort\", \"perPerson\": \"729.00\", \"image\": \"reef1.jpg\", \"description\": \"Local disposable CRUD verification.\", \"details\": \"\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "pm.test('Location header identifies the new record', () => pm.expect(pm.response.headers.get('Location')).to.eql('/api/trips/PM6TST'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST duplicate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\": \"PM6TST\", \"name\": \"Postman Module Six Trip\", \"length\": \"4 nights\", \"start\": \"2027-02-14\", \"resort\": \"Reef Resort\", \"perPerson\": \"729.00\", \"image\": \"reef1.jpg\", \"description\": \"Local disposable CRUD verification.\", \"details\": \"\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT trip",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/trips/PM6TST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\": \"PM6TST\", \"name\": \"Postman Module Six Trip\", \"length\": \"4 nights\", \"start\": \"2027-02-14\", \"resort\": \"Reef Resort\", \"perPerson\": \"799.00\", \"image\": \"reef1.jpg\", \"description\": \"Local disposable CRUD verification.\", \"details\": \"\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Updated price returned', () => pm.expect(pm.response.json().perPerson).to.eql('799.00'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET updated record",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/trips/PM6TST"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Updated price persisted', () => pm.expect(pm.response.json().perPerson).to.eql('799.00'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE trip",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/trips/PM6TST"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET removed trip",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/trips/PM6TST"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

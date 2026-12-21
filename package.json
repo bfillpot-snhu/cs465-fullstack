@@ -1,0 +1,25 @@
+{
+  "name": "travlr",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file-if-exists=.env.local ./bin/www",
+    "test": "node --test test/*.test.js",
+    "seed": "node --env-file-if-exists=.env.local app_server/models/seed.js",
+    "inspect:trips": "node app_server/models/inspect.js",
+    "setup:demo": "node scripts/setup-demo.js"
+  },
+  "dependencies": {
+    "cookie-parser": "~1.4.4",
+    "debug": "~2.6.9",
+    "express": "~4.16.1",
+    "hbs": "~4.0.4",
+    "http-errors": "~1.6.3",
+    "mongoose": "^8.24.11",
+    "morgan": "~1.9.1",
+    "jose": "6.3.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

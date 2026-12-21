@@ -1,0 +1,18 @@
+<section aria-labelledby="heading">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+    <div><h1 id="heading" class="mb-1">Trip listing</h1><p class="text-secondary mb-0">Add, edit, or remove trips from the Travlr catalog.</p></div>
+    <a class="btn btn-primary" routerLink="/trips/add">Add trip</a>
+  </div>
+  @if (notice()) { <p class="alert alert-success" role="status">{{notice()}}</p> }
+  @if (error()) { <div class="alert alert-danger" role="alert">{{error()}} <button type="button" class="btn btn-sm btn-danger" (click)="refresh()">Retry listing</button></div> }
+  @if (pendingDelete()) {
+    <div class="alert alert-warning"><p>Delete trip {{pendingDelete()}}?</p>
+    <button type="button" class="btn btn-danger me-2" (click)="confirmDelete()" [disabled]="busy()">Confirm delete</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="pendingDelete.set('')">Cancel</button></div>
+  }
+  @if (loading()) { <p class="text-secondary" role="status">Loading trips…</p> }
+  @else if (!trips().length && !error()) { <p>No trips to display. Add a trip to get started.</p> }
+  <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3">
+    @for (trip of trips(); track trip.code) { <div class="col"><app-trip-card [trip]="trip" (remove)="pendingDelete.set($event)" /></div> }
+  </div>
+</section>
