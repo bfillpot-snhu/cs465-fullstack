@@ -64,3 +64,29 @@ compiled, and browser verification showed signed-out users redirected,
 incorrect passwords rejected, and authenticated users able to add, recover,
 edit and delete the fixture trip. Browser screenshots and short test logs
 are in `proof/`.
+
+## Module Eight Journal Reflection
+
+### Architecture
+
+Throughout this project, I used Express and Handlebars to render HTML on the server for the customer-facing website. JavaScript was used to implement application logic, retrieve data, and handle requests. The Angular single-page application (SPA) used TypeScript, which extends JavaScript, to provide a more interactive administrative interface. Unlike the server-rendered customer website, the SPA can navigate between views and update trip information without reloading the entire page. Both interfaces ultimately use the same Express API.
+
+MongoDB was a good fit for this application because trip information can be represented as documents containing fields such as the trip code, name, price, and description. MongoDB's document structure maps naturally to JavaScript objects, while Mongoose provides schemas and validation. This makes it relatively easy to work with the data across the application and accommodate changes to the data model.
+
+### Functionality
+
+JavaScript is a programming language, whereas JSON is a text-based data interchange format. JSON represents data but does not contain executable functions or application logic. In Travlr, the Express API returns trip information as JSON, which the Angular application consumes through its HTTP client. The customer-facing travel controller also retrieves JSON from the API and passes the resulting data to a Handlebars template.
+
+One example of refactoring was replacing repeated trip markup with a Handlebars loop that renders trips dynamically. Another was separating the Angular trip card from the trip listing and centralizing API requests in the TripDataService. Reusable UI components reduce duplication, improve consistency, and make changes easier to maintain. Centralizing API calls also allows multiple components to share the same data access logic.
+
+### Testing
+
+HTTP methods communicate the intended operation of an API request. In this project, GET retrieves trip information, POST creates a trip, PUT updates an existing trip, and DELETE removes a trip. An endpoint such as /api/trips/:tripCode identifies a specific trip. Testing these endpoints requires checking response status codes, returned data, and whether the expected changes actually occur in the database.
+
+Adding authentication introduces another layer of testing because a request may be valid but still lack permission to perform an operation. Travlr allows public GET requests but requires a valid administrator JWT for creating, updating, or deleting trips. The project's Postman collection covers successful and unsuccessful login attempts, public reads, unauthorized writes, and authenticated CRUD operations. The documented Newman run passed 22 assertions across 15 requests. This reinforced the importance of testing both expected functionality and cases where the application should reject a request.
+
+### Reflection
+
+As someone with professional experience in frontend development, I found the backend aspects of this course particularly valuable. Although I was already familiar with building user interfaces, this project gave me an opportunity to further develop my understanding of how the frontend, API, database, and authentication layers work together.
+
+The course helped me strengthen my skills in REST API development, MongoDB, Angular, authentication, and endpoint testing. I also gained a better understanding of why security must be enforced on the server rather than relying solely on the frontend. These skills help me become a more well-rounded full stack software engineer and better prepare me for roles that require ownership of an application beyond its user interface.
